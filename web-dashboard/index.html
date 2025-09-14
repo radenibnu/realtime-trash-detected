@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IoT Dashboard</title>
+</head>
+<body>
+    <h1>Realtime Trash Detection</h1>
+    <ul id="events"></ul>
+
+    <script>
+        let ws = new WebSocket("ws://10.120.227.208:8080/ws");
+        ws.onmessage = function(event) {
+            let data = JSON.parse(event.data);
+            let li = document.createElement("li");
+            li.textContent = `Event: ${data.event}, Location: ${data.location}`;
+            document.getElementById("events").appendChild(li);
+        };
+    </script>
+</body>
+</html>
