@@ -10,7 +10,7 @@ import (
 
 func sendEvent() {
 	jsonStr := []byte(`{"event":"trash_detected","location":"Zone A"}`)
-	resp, err := http.Post("http://10.120.227.208:8080/event", "application/json", bytes.NewBuffer(jsonStr))
+	resp, err := http.Post("http://10.19.45.208:8080/event", "application/json", bytes.NewBuffer(jsonStr))
 	if err != nil {
 		fmt.Println("Error sending:", err)
 		return
